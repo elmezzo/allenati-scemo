@@ -3113,9 +3113,9 @@ function assess(d){
   const sv=(S.normal||{})[r.day];
   // Scelte fatte prima della v80, quando le gambe tolte per la partita restavano via: la loro impronta non ha legsOff e vale lo stesso (normSync la aggiorna)
   const nkOld=p.gym+"|"+own.filter(m=>m!=="legsOff").join(",");
-  if(sv&&r.canNorm&&(sv===1||sv===r.nk||own.includes("legsOff")&&sv===nkOld)){r.norm=own;r.mods=new Set([...r.mods].filter(keep));r.level=[...r.mods].some(m=>m!=="pAfter")?"adapt":"go";
+  if(sv&&r.canNorm&&(sv===1||sv===r.nk||own.includes("legsOff")&&!own.includes("legsOffAll")&&sv===nkOld)){r.norm=own;r.mods=new Set([...r.mods].filter(keep));r.level=[...r.mods].some(m=>m!=="pAfter")?"adapt":"go";
     const dl=r.mods.has("deload");
-    r.notes=[dl||r.pm?`Adattamenti del giorno tolti da te: ${dl&&r.pm?"restano lo scarico e quello per le partite":dl?"resta solo lo scarico":"resta solo quello per le partite"}${own.some(m=>/^legsOff/.test(m))?"; le gambe ci sono":""}.`:`Adattamenti tolti da te: oggi serie e ripetizioni in canna come da scheda${own.some(m=>/^legsOff/.test(m))?", gambe comprese":""}.`,
+    r.notes=[dl||r.pm?`Adattamenti del giorno tolti da te: ${dl&&r.pm?"restano lo scarico e quello per le partite":dl?"resta solo lo scarico":"resta solo quello per le partite"}${own.some(m=>/^legsOff/.test(m))?`; le gambe ci sono${r.pm?", tienile leggere":""}`:""}.`:`Adattamenti tolti da te: oggi serie e ripetizioni in canna come da scheda${own.some(m=>/^legsOff/.test(m))?`, gambe comprese${p.padel==="match"?". Oggi giochi: tienile leggere":t1.padel==="match"?". Domani giochi: tienile leggere":""}`:""}.`,
       ...r.notes.filter(n=>/^(Settimana di scarico|Partite domani e dopodomani)/.test(n)).map(n=>r.mods.has("rir")&&!dl?n.replace(/^Partite domani e dopodomani: niente/,"Partite domani e dopodomani: seduta completa, ma niente"):n)]}
   else if(sv)r.normLost=true;
   r.title={go:"Via libera",adapt:"Seduta adattata",stop:"Cambia programma"}[r.level];
