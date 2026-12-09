@@ -2778,7 +2778,7 @@ const BUILTIN={
  G:{name:"Braccia e gambe",title:"Braccia e gambe",sub:"Laterali, braccia, gambe e prevenzione",ex:[
   {id:"b5",mu:"Deltoidi",n:"Alzate laterali manubri",s:4,lo:12,hi:20,rir:"0-1",rest:60,t:"iso",step:2,eq:"db"},
   {id:"a6",mu:"Bicipiti",n:"Curl panca inclinata",s:3,lo:8,hi:12,rir:"0-1",rest:0,t:"iso",step:2,ss:"6",eq:"db"},
-  {id:"a7",mu:"Tricipiti",n:"French press al cavo",s:3,lo:10,hi:12,rir:"0-1",rest:75,t:"iso",step:5,ss:"6",side:true,note:"Un braccio alla volta. Kg = un braccio.",eq:"mac"},
+  {id:"a7",mu:"Tricipiti",n:"French press al cavo",s:3,lo:10,hi:12,rir:"0-1",rest:75,t:"iso",step:5,ss:"6",side:true,uni:true,note:"Un braccio alla volta. Kg = un braccio.",eq:"mac"},
   {id:"l3",mu:"Gambe",n:"Leg extension",s:3,lo:12,hi:15,rir:"1-2",rest:75,t:"iso",step:5,lower:true,eq:"mac"},
   {id:"l5",mu:"Gambe",n:"Leg curl seduto",s:2,lo:8,hi:10,rir:"1-2",rest:90,t:"iso",step:5,lower:true,note:"Il giorno pesante del leg curl.",eq:"mac"},
   {id:"l6",mu:"Gambe",n:"Iperestensione a 45°",s:2,lo:10,hi:12,rir:"2",rest:90,t:"bw",step:2.5,lower:true,note:"Kg = disco tenuto al petto (0 = corpo libero). Schiena dritta: ti pieghi solo dall'anca.",eq:"zav"},
@@ -2872,7 +2872,8 @@ function altsOf(e){const k=e.lib||e.id,cu=((S.customAlts||{})[k]||[]),cn=new Set
   return out.filter(a=>a.n!==e.n)}
 // Spinte sopra la testa (landmine, lento, shoulder press, arnold): una serie in meno nei giorni col padel, anche quando sono la variante di un esercizio che non lo è
 const OH_RX=/landmine|lento|shoulder press|arnold|military/i;
-function variant(e,a){const v={...e,...a.o,id:e.id+"~"+a.k,n:a.n,note:a.o.note??"",base:e.id,ss:e.ss,custom:a.custom};if(OH_RX.test(a.n||""))v.oh=true;return v}
+// uni: «per lato» perché quell'esercizio lo fai a un braccio, non perché la variante lo sia: le varianti non lo ereditano
+function variant(e,a){const v={...e,...a.o,id:e.id+"~"+a.k,n:a.n,note:a.o.note??"",base:e.id,ss:e.ss,custom:a.custom};if(e.uni){v.uni=false;if(a.o.side==null)v.side=false}if(OH_RX.test(a.n||""))v.oh=true;return v}
 // Ogni rebuild (piano salvato o rinominato, import, ripristino) svuota la cache dei nomi di famIds
 let famRev=0;
 function rebuild(){famRev++;
@@ -2962,13 +2963,15 @@ function fixDupIds(){const seen=new Set(),base=id=>String(id).split("~")[0],keys
         if(S.timer&&S.timer.ctx&&S.timer.ctx.g===k&&S.timer.ctx.ex)S.timer.ctx.ex=rn(S.timer.ctx.ex);fixDupIds.n=(fixDupIds.n||0)+1}}
     if(P)for(const e of P.ex)if(e&&e.id)mine.add(e.id);mine.forEach(i=>seen.add(i))}}
 let bootMsg=loadMsg;
-function boot(){normS();for(const P of Object.values(S.plans))for(const e of P.ex||[])if(/^Alzate laterali al cavo/i.test(e.n||"")&&(e.eq||"mac")==="mac"){e.eq="cavl";e.step=2.5}for(const P of Object.values(S.plans))for(const e of P.ex||[])if(e.n==="Curl panca Scott"&&e.eq==="db"){e.n="Curl Scott con manubri";e.note=e.note||"Kg = un manubrio."}for(const P of Object.values(S.plans))for(const e of P.ex||[])if(/^French press al cavo$/i.test(String(e.n||"").trim())&&!e.side){e.side=true;e.note=e.note||"Un braccio alla volta. Kg = un braccio."}
+function boot(){normS();for(const P of Object.values(S.plans))for(const e of P.ex||[])if(/^Alzate laterali al cavo/i.test(e.n||"")&&(e.eq||"mac")==="mac"){e.eq="cavl";e.step=2.5}for(const P of Object.values(S.plans))for(const e of P.ex||[])if(e.n==="Curl panca Scott"&&e.eq==="db"){e.n="Curl Scott con manubri";e.note=e.note||"Kg = un manubrio."}
 closeStale();
 // Esercizi allo Smith nei piani salvati (scheda modificata o creata da te): nota sui kg se non ce n'è già una
 for(const P of Object.values(S.plans))for(const e of P.ex||[])if(/\bal Smith\b/i.test(e.n||"")&&!/kg\s*=/i.test(e.note||""))e.note="Kg = dischi (barra esclusa)."+(e.note?" "+e.note:"");
-const mg=migScheda1115(),mg2=migScheda1120(),mg3=migLeg1207();moveOld();rebuild();if(fixDupIds.n||mg||mg2||mg3){fixDupIds.n=0;save()}}
+const mg=migScheda1115(),mg2=migScheda1120(),mg3=migLeg1207(),mg4=migFrench1209();moveOld();rebuild();if(fixDupIds.n||mg||mg2||mg3||mg4){fixDupIds.n=0;save()}}
 // Scheda del 15/11/2026 (equilibrio e calf seduto il martedì, reverse fly a 3 serie il venerdì) anche su Gambe e Upper C modificati da te:
 // la versione di prima va in Piani vecchi, poi si aggiungono gli esercizi che mancano. Una volta sola
+// v81: la French press al cavo la fa un braccio alla volta (kg di un braccio): una volta sola, così se poi togli «Per lato» nel tuo piano resta tolto
+function migFrench1209(){if(S.migFr1209)return false;S.migFr1209=1;for(const P of [...Object.values(S.plans),...S.archive.map(v=>v.plan)])for(const e of P.ex||[])if(/^french press al cavo$/i.test(String(e.n||"").trim())&&!e.side){e.side=true;e.uni=true;e.note=e.note||"Un braccio alla volta. Kg = un braccio."}return true}
 function migScheda1115(){if(S.mig1115)return false;S.mig1115=1;const at=new Date().toISOString(),has=(P,id)=>P.ex.some(e=>(e.lib||e.id)===id||e.id===id),
     keep=k=>S.archive.unshift({id:"v"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),key:k,at,why:"modificato",plan:JSON.parse(JSON.stringify(S.plans[k]))}),
     cp=id=>({...BUILTIN.G.ex.find(e=>e.id===id)});
@@ -5341,7 +5344,7 @@ curl alla macchina|bicipiti|m||machine-bicep-curl|18,30,45,65,86,22,35,52,72,95,
 curl bilanciere ez|bicipiti|b||ez-bar-curl|18,26,37,49,62,21,31,42,55,69,25,35,46,60,75,28,38,51,65,80
 curl manubri in piedi|bicipiti|d||dumbbell-curl|6,11,18,26,36,7,12,20,29,39,8,14,22,32,42,9,16,24,34,45
 curl a martello|bicipiti|d||hammer-curl|7,12,18,26,34,9,14,21,29,39,11,16,24,33,42,12,19,27,36,46
-french press al cavo|tricipiti|m|p|cable-overhead-tricep-extension|2,7,15,27,41,4,10,18,31,46,5,12,22,36,51,6,14,25,39,55
+french press al cavo|tricipiti|m|p|cable-overhead-tricep-extension|2,7,15,27,41,4,10,19,31,46,5,12,22,36,51,6,14,25,39,55
 french press ez su panca|tricipiti|b||lying-tricep-extension|12,20,31,45,60,16,25,38,52,68,20,30,43,59,76,24,35,49,65,83
 estensioni al cavo sopra la testa|tricipiti|m||cable-overhead-tricep-extension|8,18,31,49,70,11,22,37,57,79,14,26,43,64,87,18,31,48,70,94
 estensioni manubrio sopra la testa|tricipiti|d||dumbbell-tricep-extension|3,8,16,26,38,5,10,19,30,42,6,12,22,33,47,7,14,24,37,51
@@ -5935,7 +5938,7 @@ function impMsg(t,err){const bm=document.getElementById("bmsg");if(!bm)return;bm
 // Con più import di fila "Annulla l'import" torna ai dati di prima del primo: KEY.imp non si sovrascrive
 function applyImport(j){const prev=S,pre=JSON.stringify(S),had=impUndoOk();if(!had&&!setKey(KEY+".imp",pre)){impMsg("Memoria piena: non importo senza poter annullare. Esporta prima un backup dei dati attuali.",true);return}
   // Prima si prova il backup su tutte le schermate; se qualcosa non va si rimettono i dati di prima e non si salva niente
-  render.strict=true;try{S=j;normS();migScheda1115();migScheda1120();migLeg1207();closeStale(true);rebuild();assess(today());for(const v of ["oggi","train","prog","set","imp"]){view=v;render()}}catch(e){S=prev;normS();rebuild();view="imp";render();try{localStorage.removeItem(KEY+".imp")}catch(x){}impMsg("File non valido: scegli un backup esportato da Allenati Scemo.",true);return}finally{render.strict=false}
+  render.strict=true;try{S=j;normS();migScheda1115();migScheda1120();migLeg1207();migFrench1209();closeStale(true);rebuild();assess(today());for(const v of ["oggi","train","prog","set","imp"]){view=v;render()}}catch(e){S=prev;normS();rebuild();view="imp";render();try{localStorage.removeItem(KEY+".imp")}catch(x){}impMsg("File non valido: scegli un backup esportato da Allenati Scemo.",true);return}finally{render.strict=false}
   fixDupIds.n=0;stopTimer();save();applySkin();view="imp";render();const n=S.sessions.length;
   impMsg(`Backup importato: ${n===1?"1 seduta":n+" sedute"}. Puoi annullare l'import finché non salvi una seduta nuova.`)}
 function renderSettings(){
@@ -6101,7 +6104,7 @@ function renderEditor(){
     const seen=new Set(),taken=new Set(),own=new Set([...(E.key&&PLAN[E.key]?PLAN[E.key].ex.map(e2=>e2.id):[]),...(BUILTIN[key]?BUILTIN[key].ex.map(e2=>e2.id):[])]);for(const k2 of GYM_ORDER)if(k2!==key&&k2!=="LIB"&&PLAN[k2])for(const e2 of PLAN[k2].ex)taken.add(e2.id);
     const out=ex.map((x,i)=>{let id=x.id,lib0=null;if(!id||seen.has(id)||(!own.has(id)&&(taken.has(id)||taken.has(String(id).split("~")[0])))){if(id)lib0=id;id=key+"_"+Math.random().toString(36).slice(2,7)}seen.add(id);
       const o={id,n:x.n.trim(),s:x.s,lo:x.lo,hi:x.hi,rir:(x.rir||"").trim()||"1-2",rest:x.rest||0,t:x.t||"comp",step:x.step||2.5};
-      for(const f of ["side","oh","ecc","lower","pm","keep"])if(x[f])o[f]=true;if(x.eq)o.eq=x.eq;if(x.mu)o.mu=x.mu;if(x.ss)o.ss=String(x.ss).trim();if(x.note)o.note=x.note;if(x.lib)o.lib=x.lib;else if(lib0)o.lib=String(lib0).split("~")[0];return o});
+      for(const f of ["side","oh","ecc","lower","pm","keep"])if(x[f])o[f]=true;if(x.uni&&x.side)o.uni=true;if(x.eq)o.eq=x.eq;if(x.mu)o.mu=x.mu;if(x.ss)o.ss=String(x.ss).trim();if(x.note)o.note=x.note;if(x.lib)o.lib=x.lib;else if(lib0)o.lib=String(lib0).split("~")[0];return o});
     if(E.key&&PLAN[key])archivePlan(key,"modificato");
     const B=BUILTIN[key];
     S.plans[key]={name,title:B&&B.name===name?B.title:name,sub:(E.sub||"").trim()||`${out.length} esercizi`,legs:!!E.legs,custom:!B,ex:out};
