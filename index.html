@@ -2863,7 +2863,7 @@ const EQS=[["mac","Macchina o cavo",5],["cavl","Cavo singolo (alzate, extrarotaz
 const eqOf=e=>e.eq||(e.t==="bw"?"zav":e.step===5?"mac":e.step===2.5?"bar":e.step===2?"db":"altro");
 const TYPES=[["comp","Multiarticolare"],["iso","Isolamento"],["bw","Corpo libero + zavorra"],["prev","Prevenzione (reps fisse)"],["perf","Salti / pliometria"],["nordic","Eccentrico assistito"],["time","Tenuta in secondi"]];
 let PLAN={},GYM_ORDER=[],ALL_EX=[],EX={};
-const OLD_EX=[{id:"g3",mu:"Gambe",n:"Squat bilanciere",s:4,lo:5,hi:8,rir:"1-2",rest:180,t:"comp",step:2.5,lower:true,eq:"bar"},
+const OLD_EX=[{id:"g11",mu:"Gambe",n:"Calf seduto con manubrio sulle ginocchia",s:2,lo:12,hi:15,rir:"1",rest:60,t:"iso",step:2,eq:"db"},{id:"g3",mu:"Gambe",n:"Squat bilanciere",s:4,lo:5,hi:8,rir:"1-2",rest:180,t:"comp",step:2.5,lower:true,eq:"bar"},
   {id:"g4",mu:"Gambe",n:"Stacco rumeno",s:3,lo:6,hi:8,rir:"2",rest:150,t:"comp",step:2.5,lower:true,ecc:true,eq:"bar"},
   {id:"g6",mu:"Gambe",n:"Nordic curl",s:3,lo:4,hi:6,rir:"1-2",rest:120,t:"nordic",ecc:true}];
 // Una variante che avevi già aggiunto a mano con lo stesso nome vince su quella della scheda: restano i suoi carichi e niente doppioni
@@ -2974,11 +2974,13 @@ const mg=migScheda1115(),mg2=migScheda1120(),mg3=migLeg1207(),mg4=migFrench1209(
 // (la versione di prima va in Piani vecchi). Un "Sempre" sul calf seduto del venerdì segue l'esercizio al martedì. Una volta sola
 function migCalf1221(){if(S.migCalf1221)return false;S.migCalf1221=1;const at=new Date().toISOString(),isC=e=>e&&((e.lib||e.id)==="g11"||e.id==="g11"),
     keep=k=>S.archive.unshift({id:"v"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),key:k,at,why:"modificato",plan:JSON.parse(JSON.stringify(S.plans[k]))});
-  const C=S.plans.C,G=S.plans.G;
+  const C=S.plans.C,G=S.plans.G,cid=["g11",...((C&&C.ex)||[]).filter(isC).map(e=>e.id)];
   if(C&&(C.ex||[]).some(isC)){keep("C");C.ex=C.ex.filter(e=>!isC(e))}
   if(G&&!(G.ex||[]).some(e=>e&&(isC(e)||(e.lib||e.id)==="g12"))){keep("G");let i=G.ex.findIndex(e=>e&&(e.lib||e.id)==="g8");if(i<0)i=G.ex.findIndex(e=>e&&["g9","a8","b9"].includes(e.lib||e.id))-1;G.ex.splice(i<-1?G.ex.length:i+1,0,{...BUILTIN.G.ex.find(e=>e.id==="g12")})}
   S.archive=S.archive.slice(0,60);
-  const w=(S.swaps||{})["C|g11"];if(w){if(!S.swaps["G|g12"]&&(ALTS.g12||[]).some(([k])=>k===w.k))S.swaps["G|g12"]=w;delete S.swaps["C|g11"]}
+  // Il "Sempre" segue l'esercizio solo se al martedì c'è davvero g12 (scheda di base o piano tuo)
+  const g12in=!G||(G.ex||[]).some(e=>e&&e.id==="g12");S.swaps=S.swaps||{};
+  for(const id of new Set(cid)){const w=S.swaps["C|"+id];if(!w)continue;if(g12in&&!S.swaps["G|g12"]&&(ALTS.g12||[]).some(([k])=>k===w.k))S.swaps["G|g12"]=w;delete S.swaps["C|"+id]}
   return true}
 // v81: la French press al cavo la fa un braccio alla volta (kg di un braccio): una volta sola, così se poi togli «Per lato» nel tuo piano resta tolto
 function migFrench1209(){if(S.migFr1209)return false;S.migFr1209=1;for(const P of [...Object.values(S.plans),...S.archive.map(v=>v.plan)])for(const e of P.ex||[])if(/^french press al cavo$/i.test(String(e.n||"").trim())&&!e.uni){if(!e.side){e.side=true;e.note=e.note||"Un braccio alla volta. Kg = un braccio."}e.uni=true}return true}
@@ -3826,7 +3828,7 @@ const moreOpen=new Set();
 document.addEventListener("toggle",e=>{const id=e.target.dataset?.more;if(id)e.target.open?moreOpen.add(id):moreOpen.delete(id)},true);
 function painHTML(ex,base){const on=(S.pain[ex.id]||[]).includes(iso(today()));
   // Regola del gomito (scheda 21/12/2026) sugli esercizi di bicipiti e tricipiti: braccia 3 volte e padel 4 a settimana
-  const elb=["Bicipiti","Tricipiti"].includes(ex.mu||muOf(ex.id))?`<p class="note painr">Gomito: fino a 3 su 10 durante l'esercizio, e passato il giorno dopo, va bene. Se il giorno dopo è peggio, segna il fastidio e per una settimana scendi di un gradino: −2 kg sui manubri, −5 kg ai cavi.</p>`:"";
+  const elb=["Bicipiti","Tricipiti"].includes(ex.mu||muOf(ex.id))?`<p class="note painr">Gomito: fino a 3 su 10 durante l'esercizio, e passato il giorno dopo, va bene. Se il giorno dopo è peggio, segna il fastidio e per una settimana scendi di un gradino (−${fk(stepOf(ex))} kg qui).</p>`:"";
   return `${elb}<button class="painb ${on?"on":""}" data-pain="${ex.id}" aria-pressed="${on}">${on?"Fastidio segnato oggi · tocca per togliere":"Segna fastidio"}</button>`}
 function togglePain(id){const k=iso(today()),a=S.pain[id]=(S.pain[id]||[]).filter(d=>d>=iso(addDays(today(),-90)));const i=a.indexOf(k);if(i>=0)a.splice(i,1);else a.push(k);if(!a.length)delete S.pain[id];save()}
 // Peso e misure
@@ -5498,7 +5500,7 @@ function rFigure(A,V,o){
   return `<span class="rk-brw"><svg viewBox="38 0 124 380" aria-label="${o&&o.lbl||`Sagoma con i muscoli colorati per ${V?"serie della settimana":"rango"}`}"><defs>${defs}<filter id="rkglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs>
 <g class="rk-br"><ellipse cx="100" cy="28" rx="15" ry="19" fill="var(--rk-n)"/><g class="rk-gl" filter="url(#rkglow)" aria-hidden="true">${g}</g><g class="rk-mz">${g}</g><g class="rk-tx" aria-hidden="true">${tx}</g></g></svg>${lg?`<svg class="rk-lagl" viewBox="38 0 124 380" aria-hidden="true"><g class="rk-mz">${lg}</g></svg>`:""}</span>`}
 // serie negli ultimi 7 giorni per ognuno dei 9 muscoli: 1 per il muscolo principale, 0,5 per i secondari
-const VOLMU={"Petto":"petto","Dorso":"dorso","Deltoidi":"spalle","Bicipiti":"bicipiti","Tricipiti":"tricipiti"},VOLNAME={"nordic curl":["femorali"],"iperestensione a 45°":["femorali","glutei"],"leg extension a una gamba":["quadricipiti"],"leg curl seduto a una gamba":["femorali"],"face pull":["spalle"],"calf seduto a una gamba":["polpacci"],"calf seduto con manubrio sulle ginocchia":["polpacci"],"calf a una gamba con manubrio":["polpacci"]};
+const VOLMU={"Petto":"petto","Dorso":"dorso","Deltoidi":"spalle","Bicipiti":"bicipiti","Tricipiti":"tricipiti"},VOLNAME={"nordic curl":["femorali"],"iperestensione a 45°":["femorali","glutei"],"leg extension a una gamba":["quadricipiti"],"leg curl seduto a una gamba":["femorali"],"face pull":["spalle"],"calf seduto a una gamba":["polpacci"],"calf seduto con manubrio sulle ginocchia":["polpacci"],"calf a una gamba con manubrio":["polpacci"],"calf seduto al smith":["polpacci"]};
 const VOLPUSH=/^(chest press|panca|landmine|lento|shoulder press|arnold|piegamenti|hammer)/,VOLPULL=/^(trazioni|lat machine|pulldown|rematore|pulley)/;
 function volMus(){return volRange(addDays(today(),-6),addDays(today(),1))}
 function volRange(from,to,list){
