@@ -2979,8 +2979,8 @@ function migCalf1221(){if(S.migCalf1221)return false;S.migCalf1221=1;const at=ne
   if(G&&!(G.ex||[]).some(e=>e&&(isC(e)||(e.lib||e.id)==="g12"))){keep("G");let i=G.ex.findIndex(e=>e&&(e.lib||e.id)==="g8");if(i<0)i=G.ex.findIndex(e=>e&&["g9","a8","b9"].includes(e.lib||e.id))-1;G.ex.splice(i<-1?G.ex.length:i+1,0,{...BUILTIN.G.ex.find(e=>e.id==="g12")})}
   S.archive=S.archive.slice(0,60);
   // Il "Sempre" segue l'esercizio solo se al martedì c'è davvero g12 (scheda di base o piano tuo)
-  const g12in=!G||(G.ex||[]).some(e=>e&&e.id==="g12");S.swaps=S.swaps||{};
-  for(const id of new Set(cid)){const w=S.swaps["C|"+id];if(!w)continue;if(g12in&&!S.swaps["G|g12"]&&(ALTS.g12||[]).some(([k])=>k===w.k))S.swaps["G|g12"]=w;delete S.swaps["C|"+id]}
+  const t=(G?G.ex||[]:BUILTIN.G.ex).find(e=>e&&(e.lib||e.id)==="g12");S.swaps=S.swaps||{};
+  for(const id of new Set(cid)){const w=S.swaps["C|"+id];if(!w)continue;if(t&&w.always&&!S.swaps["G|"+t.id]&&(ALTS.g12||[]).some(([k])=>k===w.k))S.swaps["G|"+t.id]=w;delete S.swaps["C|"+id]}
   return true}
 // v81: la French press al cavo la fa un braccio alla volta (kg di un braccio): una volta sola, così se poi togli «Per lato» nel tuo piano resta tolto
 function migFrench1209(){if(S.migFr1209)return false;S.migFr1209=1;for(const P of [...Object.values(S.plans),...S.archive.map(v=>v.plan)])for(const e of P.ex||[])if(/^french press al cavo$/i.test(String(e.n||"").trim())&&!e.uni){if(!e.side){e.side=true;e.note=e.note||"Un braccio alla volta. Kg = un braccio."}e.uni=true}return true}
