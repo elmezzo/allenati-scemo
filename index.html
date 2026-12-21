@@ -2783,7 +2783,6 @@ const BUILTIN={
   {id:"l5",mu:"Gambe",n:"Leg curl seduto",s:2,lo:8,hi:10,rir:"1-2",rest:90,t:"iso",step:5,lower:true,note:"Il giorno pesante del leg curl.",eq:"mac"},
   {id:"l6",mu:"Gambe",n:"Iperestensione a 45°",s:2,lo:10,hi:12,rir:"2",rest:90,t:"bw",step:2.5,lower:true,note:"Kg = disco tenuto al petto (0 = corpo libero). Schiena dritta: ti pieghi solo dall'anca.",eq:"zav"},
   {id:"g8",mu:"Gambe",n:"Calf in piedi",s:3,lo:10,hi:15,rir:"1",rest:75,t:"iso",step:5,note:"Discesa in 3 s.",eq:"mac"},
-  {id:"g12",mu:"Gambe",n:"Calf seduto a una gamba",s:2,lo:12,hi:15,rir:"1",rest:60,t:"iso",step:2,side:true,note:"Kg = il manubrio sul ginocchio. Prima volta: lo stesso manubrio che usavi a due gambe. Avampiede su un disco o un gradino, 1 s fermo in alto, discesa in 3 s. Parti dalla gamba più debole; l'altra fa le stesse ripetizioni.",eq:"db"},
   {id:"g9",mu:"Core",n:"Woodchop al cavo",s:3,lo:6,hi:6,rir:"—",rest:60,t:"prev",step:5,side:true,note:"Esplosivo in uscita, controllato al ritorno.",eq:"mac"},
   {id:"a8",n:"Extrarotazione al cavo",s:2,lo:15,hi:15,rir:"2",rest:45,t:"prev",step:2.5,side:true,note:"Gomito a 90°, braccio lungo il fianco.",eq:"cavl"},
   {id:"b9",n:"Estensione del polso",s:2,lo:15,hi:15,rir:"1-2",rest:45,t:"prev",step:2,note:"Discesa lenta. Prevenzione gomito.",eq:"db"}]},
@@ -2808,6 +2807,7 @@ const BUILTIN={
   {id:"c5",mu:"Bicipiti",n:"Curl al cavo dietro la schiena",s:3,lo:12,hi:15,rir:"1-2",keep:true,side:true,rest:0,t:"iso",step:5,ss:"5",eq:"mac"},
   {id:"c6",mu:"Tricipiti",n:"Pushdown al cavo",s:3,lo:12,hi:15,rir:"1-2",keep:true,rest:60,t:"iso",step:5,ss:"5",eq:"mac"},
   {id:"c8",mu:"Gambe",n:"Leg extension a una gamba",s:2,lo:15,hi:20,rir:"3",rest:45,t:"iso",step:5,side:true,lower:true,pm:true,note:"Leggera: domani giochi. Parti dalla gamba più debole; l'altra fa le stesse ripetizioni.",eq:"mac"},
+  {id:"g11",mu:"Gambe",n:"Calf seduto con manubrio sulle ginocchia",s:2,lo:12,hi:15,rir:"1",rest:60,t:"iso",step:2,keep:true,note:"Kg = un manubrio. Avampiedi su un disco o un gradino. 1 s fermo in alto, discesa in 3 s.",eq:"db"},
   {id:"c7",mu:"Core",n:"Pallof press",s:2,lo:10,hi:10,rir:"2",rest:45,t:"prev",step:5,side:true,eq:"mac"},
   {id:"g7",mu:"Gambe",n:"Copenhagen plank",s:2,lo:20,hi:30,rir:"—",rest:60,t:"time",side:true,keep:true,note:"Tenuta controllata, mai a sfinimento prima delle partite."},
   {id:"a8",n:"Extrarotazione al cavo",s:2,lo:15,hi:15,rir:"2",rest:45,t:"prev",step:2.5,side:true,note:"Gomito a 90°, braccio lungo il fianco.",eq:"cavl"},
@@ -2832,7 +2832,7 @@ const ALTS={
  g7:[["adduttori","Adduttori alla macchina",{t:"iso",lo:12,hi:15,step:5,side:false,eq:"mac"}],["copbreve","Copenhagen a leva corta (ginocchio)",{}]],
  g0:[["cuscino","Equilibrio su cuscino o bosu",{note:"Quando è facile: occhi chiusi."}],["occhi","Equilibrio a occhi chiusi",{note:"Vicino a un appoggio, senza usarlo."}]],
  g8:[["pressa","Calf alla pressa",{step:5,eq:"mac"}],["smith","Calf al Smith",{step:2.5,note:"Kg = dischi (barra esclusa).",eq:"bar"}],["mono","Calf a una gamba con manubrio",{side:true,step:2,eq:"db"}]],
- g12:[["smith","Calf seduto al Smith",{side:false,step:2.5,note:"Kg = dischi (barra esclusa). Bilanciere sopra le ginocchia con un cuscinetto, avampiedi su un disco.",eq:"bar"}],["macchina","Calf seduto",{side:false,step:5,note:"1 s fermo in alto, discesa in 3 s.",eq:"mac"}],["due","Calf seduto con manubrio sulle ginocchia",{side:false,note:"Kg = un manubrio. Avampiedi su un disco o un gradino. 1 s fermo in alto, discesa in 3 s."}]],
+ g11:[["smith","Calf seduto al Smith",{step:2.5,note:"Kg = dischi (barra esclusa). Bilanciere sopra le ginocchia con un cuscinetto, avampiedi su un disco.",eq:"bar"}],["macchina","Calf seduto",{step:5,note:"1 s fermo in alto, discesa in 3 s.",eq:"mac"}]],
  g9:[["palla","Lancio rotazionale palla medica",{t:"perf"}],["elastico","Woodchop con elastico",{eq:"altro"}],["manubrio","Woodchop con manubrio",{step:2,note:"Kg = un manubrio.",eq:"db"}]],
  l1:[["orizz","Leg press orizzontale",{step:10,note:"Quella col pacco pesi: sale di 10 kg alla volta.",eq:"mac"}],["hack","Hack squat",{step:2.5,note:"Kg = dischi caricati.",eq:"bar"}]],
  l3:[["mono","Leg extension a una gamba",{side:true,note:"Parti dalla gamba più debole; l'altra fa le stesse ripetizioni."}]],
@@ -2863,7 +2863,7 @@ const EQS=[["mac","Macchina o cavo",5],["cavl","Cavo singolo (alzate, extrarotaz
 const eqOf=e=>e.eq||(e.t==="bw"?"zav":e.step===5?"mac":e.step===2.5?"bar":e.step===2?"db":"altro");
 const TYPES=[["comp","Multiarticolare"],["iso","Isolamento"],["bw","Corpo libero + zavorra"],["prev","Prevenzione (reps fisse)"],["perf","Salti / pliometria"],["nordic","Eccentrico assistito"],["time","Tenuta in secondi"]];
 let PLAN={},GYM_ORDER=[],ALL_EX=[],EX={};
-const OLD_EX=[{id:"g11",mu:"Gambe",n:"Calf seduto con manubrio sulle ginocchia",s:2,lo:12,hi:15,rir:"1",rest:60,t:"iso",step:2,eq:"db"},{id:"g3",mu:"Gambe",n:"Squat bilanciere",s:4,lo:5,hi:8,rir:"1-2",rest:180,t:"comp",step:2.5,lower:true,eq:"bar"},
+const OLD_EX=[{id:"g3",mu:"Gambe",n:"Squat bilanciere",s:4,lo:5,hi:8,rir:"1-2",rest:180,t:"comp",step:2.5,lower:true,eq:"bar"},
   {id:"g4",mu:"Gambe",n:"Stacco rumeno",s:3,lo:6,hi:8,rir:"2",rest:150,t:"comp",step:2.5,lower:true,ecc:true,eq:"bar"},
   {id:"g6",mu:"Gambe",n:"Nordic curl",s:3,lo:4,hi:6,rir:"1-2",rest:120,t:"nordic",ecc:true}];
 // Una variante che avevi già aggiunto a mano con lo stesso nome vince su quella della scheda: restano i suoi carichi e niente doppioni
@@ -2967,29 +2967,17 @@ function boot(){normS();for(const P of Object.values(S.plans))for(const e of P.e
 closeStale();
 // Esercizi allo Smith nei piani salvati (scheda modificata o creata da te): nota sui kg se non ce n'è già una
 for(const P of Object.values(S.plans))for(const e of P.ex||[])if(/\bal Smith\b/i.test(e.n||"")&&!/kg\s*=/i.test(e.note||""))e.note="Kg = dischi (barra esclusa)."+(e.note?" "+e.note:"");
-const mg=migScheda1115(),mg2=migScheda1120(),mg3=migLeg1207(),mg4=migFrench1209(),mg5=migCalf1221();moveOld();rebuild();if(fixDupIds.n||mg||mg2||mg3||mg4||mg5){fixDupIds.n=0;save()}}
+const mg=migScheda1115(),mg2=migScheda1120(),mg3=migLeg1207(),mg4=migFrench1209();moveOld();rebuild();if(fixDupIds.n||mg||mg2||mg3||mg4){fixDupIds.n=0;save()}}
 // Scheda del 15/11/2026 (equilibrio e calf seduto il martedì, reverse fly a 3 serie il venerdì) anche su Gambe e Upper C modificati da te:
 // la versione di prima va in Piani vecchi, poi si aggiungono gli esercizi che mancano. Una volta sola
-// 21/12/2026: il calf seduto passa dal venerdì al martedì, a una gamba (g12). Sui piani modificati da te: via dal venerdì, dentro il martedì dopo il calf in piedi
-// (la versione di prima va in Piani vecchi). Un "Sempre" sul calf seduto del venerdì segue l'esercizio al martedì. Una volta sola
-function migCalf1221(){if(S.migCalf1221)return false;S.migCalf1221=1;const at=new Date().toISOString(),isC=e=>e&&((e.lib||e.id)==="g11"||e.id==="g11"),
-    keep=k=>S.archive.unshift({id:"v"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),key:k,at,why:"modificato",plan:JSON.parse(JSON.stringify(S.plans[k]))});
-  const C=S.plans.C,G=S.plans.G,cid=["g11",...((C&&C.ex)||[]).filter(isC).map(e=>e.id)];
-  if(C&&(C.ex||[]).some(isC)){keep("C");C.ex=C.ex.filter(e=>!isC(e))}
-  if(G&&!(G.ex||[]).some(e=>e&&(isC(e)||(e.lib||e.id)==="g12"))){keep("G");let i=G.ex.findIndex(e=>e&&(e.lib||e.id)==="g8");if(i<0)i=G.ex.findIndex(e=>e&&["g9","a8","b9"].includes(e.lib||e.id))-1;G.ex.splice(i<-1?G.ex.length:i+1,0,{...BUILTIN.G.ex.find(e=>e.id==="g12")})}
-  S.archive=S.archive.slice(0,60);
-  // Il "Sempre" segue l'esercizio solo se al martedì c'è davvero g12 (scheda di base o piano tuo)
-  const t=(G?G.ex||[]:BUILTIN.G.ex).find(e=>e&&(e.lib||e.id)==="g12");S.swaps=S.swaps||{};
-  for(const id of new Set(cid)){const w=S.swaps["C|"+id];if(!w)continue;if(t&&w.always&&!S.swaps["G|"+t.id]&&(ALTS.g12||[]).some(([k])=>k===w.k))S.swaps["G|"+t.id]=w;delete S.swaps["C|"+id]}
-  return true}
 // v81: la French press al cavo la fa un braccio alla volta (kg di un braccio): una volta sola, così se poi togli «Per lato» nel tuo piano resta tolto
 function migFrench1209(){if(S.migFr1209)return false;S.migFr1209=1;for(const P of [...Object.values(S.plans),...S.archive.map(v=>v.plan)])for(const e of P.ex||[])if(/^french press al cavo$/i.test(String(e.n||"").trim())&&!e.uni){if(!e.side){e.side=true;e.note=e.note||"Un braccio alla volta. Kg = un braccio."}e.uni=true}return true}
 function migScheda1115(){if(S.mig1115)return false;S.mig1115=1;const at=new Date().toISOString(),has=(P,id)=>P.ex.some(e=>(e.lib||e.id)===id||e.id===id),
     keep=k=>S.archive.unshift({id:"v"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),key:k,at,why:"modificato",plan:JSON.parse(JSON.stringify(S.plans[k]))}),
     cp=id=>({...Object.values(BUILTIN).flatMap(P=>P.ex).find(e=>e.id===id)});
-  const G=S.plans.G;if(G&&(!has(G,"g0")||!has(G,"g11")&&!has(G,"g12"))){keep("G");
+  const G=S.plans.G;if(G&&(!has(G,"g0")||!has(G,"g11"))){keep("G");
     if(!has(G,"g0"))G.ex.unshift(cp("g0"));
-    if(!has(G,"g11")&&!has(G,"g12")){let i=G.ex.findIndex(e=>(e.lib||e.id)==="g8"||e.id==="g8");if(i<0)i=G.ex.findIndex(e=>["g9","a8","b9"].includes(e.lib||e.id))-1;G.ex.splice(i<-1?G.ex.length:i+1,0,cp("g12"))}}
+    if(!has(G,"g11")){let i=G.ex.findIndex(e=>(e.lib||e.id)==="g8"||e.id==="g8");if(i<0)i=G.ex.findIndex(e=>["g9","a8","b9"].includes(e.lib||e.id))-1;G.ex.splice(i<-1?G.ex.length:i+1,0,cp("g11"))}}
   const C=S.plans.C,rf=C&&C.ex.find(e=>e.id==="c4"&&e.s===2);if(rf){keep("C");rf.s=3}
   return true}
 // Scheda del 20/11/2026 (gambe distribuite): leg press e leg curl il lunedì, il martedì diventa "Braccia e gambe" (laterali, braccia, leg extension,
@@ -3101,7 +3089,7 @@ function assess(d){
     // Prima di due partite (domani e dopodomani), anche con padel o partita oggi: di base seduta completa senza cedimento.
     // La versione ridotta (braccia, Copenhagen, core, cuffia e polso) è a un tocco e resta scelta finché non la cambi (S.preMatchLite)
     if(t1.padel==="match"&&t2.padel==="match"){r.notes=r.notes.filter(n=>!/seduta completa/.test(n));r.pm=true;
-      if(S.preMatchLite===true){say("adapt",`Partite domani e dopodomani: oggi solo braccia, Copenhagen, core, equilibrio, cuffia e polso. Petto, dorso e spalle li salti, così arrivi alle partite con le spalle fresche. Versione ridotta scelta da te: resta così finché non torni alla seduta completa.`);r.mods.add("prevOnly")}
+      if(S.preMatchLite===true){say("adapt",`Partite domani e dopodomani: oggi solo braccia, Copenhagen, core, polpacci, equilibrio, cuffia e polso. Petto, dorso e spalle li salti, così arrivi alle partite con le spalle fresche. Versione ridotta scelta da te: resta così finché non torni alla seduta completa.`);r.mods.add("prevOnly")}
       else{say("adapt",`Partite domani e dopodomani: ${p.padel==="match"||energy==="low"||dlo?"":"seduta completa, ma "}niente serie a cedimento, almeno 1 ripetizione in canna su tutto.`);r.mods.add("rir");r.full=true}}
     else if(t1.padel==="match"){r.notes=r.notes.filter(n=>!/seduta completa/.test(n));say("adapt","Partita domani: niente serie a cedimento, almeno 1 ripetizione in canna su tutto.");r.mods.add("rir")}
   }else{
@@ -3659,7 +3647,6 @@ const ERRS={
  "equilibrio a occhi chiusi":["Ginocchio che cade verso l'interno: resta in linea con il piede.","Aggrapparsi all'appoggio: serve solo se perdi l'equilibrio, poi riparti."],
  "calf seduto":["Rimbalzo in basso: fermati in allungamento e risali lento.","Escursione corta: scendi coi talloni sotto il gradino e sali fino in punta, 1 s fermo in alto."],
  "calf seduto con manubrio sulle ginocchia":["Rimbalzo in basso: fermati in allungamento e risali lento.","Escursione corta: talloni giù fino in fondo, poi sali fino in punta e fermati 1 s."],
- "calf seduto a una gamba":["Rimbalzo in basso: fermati in allungamento e risali lento.","Manubrio che scivola: tienilo fermo con la mano, appoggiato di traverso sul ginocchio."],
  "woodchop al cavo":["Ruotare solo le braccia: la rotazione parte da anche e busto.","Schiena che si inarca: addome contratto."],
  "extrarotazione al cavo":["Gomito che si stacca dal fianco: tienilo incollato, aiutati con un asciugamano arrotolato.","Busto che ruota per spostare il peso: carico troppo alto."],
  "estensione del polso":["Usare il braccio: si muove solo il polso, avambraccio appoggiato.","Discesa veloce: scendi in 3 s."],
@@ -3764,7 +3751,7 @@ const ERRS={
 // Muscolo preciso nel "?" e, sulla prevenzione, a cosa serve nel padel
 const MUSC={
  "squat bilanciere":"Quadricipiti e glutei","stacco rumeno":"Femorali e glutei","bulgarian split squat":"Quadricipiti e glutei","nordic curl":"Femorali",
- "calf in piedi":"Polpacci","calf seduto":"Soleo (polpaccio profondo)","calf seduto con manubrio sulle ginocchia":"Soleo (polpaccio profondo)","calf seduto a una gamba":"Soleo (polpaccio profondo)",
+ "calf in piedi":"Polpacci","calf seduto":"Soleo (polpaccio profondo)","calf seduto con manubrio sulle ginocchia":"Soleo (polpaccio profondo)",
  "equilibrio su una gamba":"Stabilizzatori di caviglia, piede e anca","equilibrio su cuscino o bosu":"Stabilizzatori di caviglia, piede e anca","equilibrio a occhi chiusi":"Stabilizzatori di caviglia, piede e anca","copenhagen plank":"Adduttori (interno coscia) e core","extrarotazione al cavo":"Cuffia dei rotatori (infraspinato e piccolo rotondo)",
  "estensione del polso":"Estensori del polso (avambraccio)","estensione del polso con elastico":"Estensori del polso (avambraccio)","flexbar (tyler twist)":"Estensori del polso e tendini del gomito",
  "skater jump, arrivo bloccato":"Glutei e quadricipiti, in modo esplosivo","box jump":"Quadricipiti, glutei e polpacci, in modo esplosivo",
@@ -3786,7 +3773,7 @@ const PWHY={
  "woodchop al cavo":"Nel padel allena la rotazione che porta la forza dalle gambe al colpo.","pallof press":"Nel padel tiene il busto stabile mentre colpisci in movimento.",
  "face pull":"Nel padel bilancia le spinte e aiuta la spalla del colpo.",
  "equilibrio su una gamba":"Nel padel protegge la caviglia negli appoggi e nei cambi di direzione.","equilibrio su cuscino o bosu":"Nel padel protegge la caviglia negli appoggi e nei cambi di direzione.","equilibrio a occhi chiusi":"Nel padel protegge la caviglia negli appoggi e nei cambi di direzione.",
- "calf seduto":"Nel padel il soleo regge appoggi e frenate: protegge polpaccio e tendine d'Achille.","calf seduto con manubrio sulle ginocchia":"Nel padel il soleo regge appoggi e frenate: protegge polpaccio e tendine d'Achille.","calf seduto a una gamba":"Nel padel il soleo regge appoggi e frenate: protegge polpaccio e tendine d'Achille."};
+ "calf seduto":"Nel padel il soleo regge appoggi e frenate: protegge polpaccio e tendine d'Achille.","calf seduto con manubrio sulle ginocchia":"Nel padel il soleo regge appoggi e frenate: protegge polpaccio e tendine d'Achille."};
 
 const WARMUP={up:[["Rotazioni delle braccia avanti e indietro","30 s"],["Band pull-apart con elastico","2 × 15"],["Extrarotazione, elastico leggero","12 per lato"],["Scapular push-up","10"],["Polsi: cerchi e flesso-estensioni","30 s"]],
   legs:[["Cyclette o corsa leggera","3 min"],["Squat a corpo libero","10"],["Affondi camminati","6 per lato"],["Ponte glutei","10"],["Saltelli sulle caviglie","20 s"]]};
@@ -4111,7 +4098,6 @@ const HOW={
  "equilibrio a occhi chiusi":["In piedi su una gamba vicino a un muro o una spalliera, ginocchio appena piegato. Trova l'equilibrio e chiudi gli occhi.", "Resta in equilibrio per i secondi indicati senza appoggiare l'altro piede, poi cambia gamba."],
  "calf seduto":["Seduto alla macchina, ginocchia a 90° sotto l'imbottitura, avampiedi sul gradino, talloni fuori.", "Sali sulle punte, fermati 1 s in alto, poi scendi in 3 s fino a sentire il polpaccio allungato."],
  "calf seduto con manubrio sulle ginocchia":["Seduto su una panca, ginocchia a 90°, avampiedi su un disco o un gradino, manubrio appoggiato di traverso sulle ginocchia.", "Sali sulle punte, fermati 1 s in alto, poi scendi in 3 s fino a sentire il polpaccio allungato."],
- "calf seduto a una gamba":["Seduto su una panca, ginocchio a 90°, avampiede su un disco o un gradino, manubrio appoggiato di traverso sul ginocchio della gamba che lavora e tenuto fermo con la mano.", "Sali sulla punta, fermati 1 s in alto, poi scendi in 3 s fino a sentire il polpaccio allungato. Finite le ripetizioni, l'altra gamba."],
  "calf in piedi":["Spalle sotto i cuscinetti, avampiedi sul bordo del gradino, gambe tese.", "Scendi coi talloni sotto il gradino e fermati 1 s, poi sali in punta più in alto possibile."],
  "woodchop al cavo":["Di fianco alla colonna, cavo alto, maniglia con due mani sopra la spalla vicina, piedi larghi.", "Tira in diagonale verso il fianco opposto ruotando anche e busto, braccia quasi tese; torna controllato."],
  "extrarotazione al cavo":["Di fianco al cavo regolato all'altezza del gomito, con il braccio che lavora dal lato lontano dalla colonna; gomito a 90° attaccato al fianco, mano davanti alla pancia.", "Ruota l'avambraccio verso l'esterno tenendo il gomito fermo al fianco; torna lento."],
@@ -4400,7 +4386,7 @@ let openEx={},mnOpen=false,nLost=null;
 function modsCtx(g){const dr=(S.draft||{})[g],busy=!!dr&&hasDone(dr),d=busy&&dr.date&&dr.date!==iso(today())?new Date(dr.date+"T12:00:00"):today(),a=assess(d),own=a.gym===g;
   const m=new Set(own?a.mods:busy&&Array.isArray(dr.mods)?dr.mods:[]);m.delete("deload");if(deloadOn())m.add("deload");xsMig(dr,g,m);m.xs=xsCnt(dr);m.norm=own?a.norm||null:busy&&Array.isArray(dr.norm)?dr.norm:null;return {a,mods:m,own}}
 function trainMods(g){return modsCtx(g).mods}
-const MODTXT={prePadel:"almeno 1 ripetizione in canna anche sull'isolamento (padel dopo)",oh:"una serie in meno sulle spinte sopra la testa",prevOnly:"solo braccia, Copenhagen, core, equilibrio, cuffia e polso",rir:"almeno 1 ripetizione in canna su tutto",light:"una serie in meno su tutto",noEcc:"niente Nordic",noEccLight:"una serie in meno sugli eccentrici",legsOff:"niente gambe",legsOffAll:"niente gambe",legIntro:"una serie in meno sulle gambe (prime 2 settimane)"};
+const MODTXT={prePadel:"almeno 1 ripetizione in canna anche sull'isolamento (padel dopo)",oh:"una serie in meno sulle spinte sopra la testa",prevOnly:"solo braccia, Copenhagen, core, polpacci, equilibrio, cuffia e polso",rir:"almeno 1 ripetizione in canna su tutto",light:"una serie in meno su tutto",noEcc:"niente Nordic",noEccLight:"una serie in meno sugli eccentrici",legsOff:"niente gambe",legsOffAll:"niente gambe",legIntro:"una serie in meno sulle gambe (prime 2 settimane)"};
 // Padel oggi dopo la palestra (pAfter; prePadel nelle bozze di prima): prevenzione in fondo, fasce da polso. La seduta normale non lo toglie
 const padAfter=mods=>mods.has("pAfter")||mods.has("prePadel");
 function trainList(g,mods){const L=PLAN[g].ex.map(e=>({ex:effEx(g,e),base:e}));if(!padAfter(mods))return L;return [...L.filter(x=>x.ex.t!=="prev"),...L.filter(x=>x.ex.t==="prev")]}
@@ -5500,7 +5486,7 @@ function rFigure(A,V,o){
   return `<span class="rk-brw"><svg viewBox="38 0 124 380" aria-label="${o&&o.lbl||`Sagoma con i muscoli colorati per ${V?"serie della settimana":"rango"}`}"><defs>${defs}<filter id="rkglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs>
 <g class="rk-br"><ellipse cx="100" cy="28" rx="15" ry="19" fill="var(--rk-n)"/><g class="rk-gl" filter="url(#rkglow)" aria-hidden="true">${g}</g><g class="rk-mz">${g}</g><g class="rk-tx" aria-hidden="true">${tx}</g></g></svg>${lg?`<svg class="rk-lagl" viewBox="38 0 124 380" aria-hidden="true"><g class="rk-mz">${lg}</g></svg>`:""}</span>`}
 // serie negli ultimi 7 giorni per ognuno dei 9 muscoli: 1 per il muscolo principale, 0,5 per i secondari
-const VOLMU={"Petto":"petto","Dorso":"dorso","Deltoidi":"spalle","Bicipiti":"bicipiti","Tricipiti":"tricipiti"},VOLNAME={"nordic curl":["femorali"],"iperestensione a 45°":["femorali","glutei"],"leg extension a una gamba":["quadricipiti"],"leg curl seduto a una gamba":["femorali"],"face pull":["spalle"],"calf seduto a una gamba":["polpacci"],"calf seduto con manubrio sulle ginocchia":["polpacci"],"calf a una gamba con manubrio":["polpacci"],"calf seduto al smith":["polpacci"]};
+const VOLMU={"Petto":"petto","Dorso":"dorso","Deltoidi":"spalle","Bicipiti":"bicipiti","Tricipiti":"tricipiti"},VOLNAME={"nordic curl":["femorali"],"iperestensione a 45°":["femorali","glutei"],"leg extension a una gamba":["quadricipiti"],"leg curl seduto a una gamba":["femorali"],"face pull":["spalle"],"calf seduto con manubrio sulle ginocchia":["polpacci"],"calf a una gamba con manubrio":["polpacci"],"calf seduto al smith":["polpacci"]};
 const VOLPUSH=/^(chest press|panca|landmine|lento|shoulder press|arnold|piegamenti|hammer)/,VOLPULL=/^(trazioni|lat machine|pulldown|rematore|pulley)/;
 function volMus(){return volRange(addDays(today(),-6),addDays(today(),1))}
 function volRange(from,to,list){
@@ -5956,7 +5942,7 @@ function impMsg(t,err){const bm=document.getElementById("bmsg");if(!bm)return;bm
 // Con più import di fila "Annulla l'import" torna ai dati di prima del primo: KEY.imp non si sovrascrive
 function applyImport(j){const prev=S,pre=JSON.stringify(S),had=impUndoOk();if(!had&&!setKey(KEY+".imp",pre)){impMsg("Memoria piena: non importo senza poter annullare. Esporta prima un backup dei dati attuali.",true);return}
   // Prima si prova il backup su tutte le schermate; se qualcosa non va si rimettono i dati di prima e non si salva niente
-  render.strict=true;try{S=j;normS();migScheda1115();migScheda1120();migLeg1207();migFrench1209();migCalf1221();closeStale(true);rebuild();assess(today());for(const v of ["oggi","train","prog","set","imp"]){view=v;render()}}catch(e){S=prev;normS();rebuild();view="imp";render();try{localStorage.removeItem(KEY+".imp")}catch(x){}impMsg("File non valido: scegli un backup esportato da Allenati Scemo.",true);return}finally{render.strict=false}
+  render.strict=true;try{S=j;normS();migScheda1115();migScheda1120();migLeg1207();migFrench1209();closeStale(true);rebuild();assess(today());for(const v of ["oggi","train","prog","set","imp"]){view=v;render()}}catch(e){S=prev;normS();rebuild();view="imp";render();try{localStorage.removeItem(KEY+".imp")}catch(x){}impMsg("File non valido: scegli un backup esportato da Allenati Scemo.",true);return}finally{render.strict=false}
   fixDupIds.n=0;stopTimer();save();applySkin();view="imp";render();const n=S.sessions.length;
   impMsg(`Backup importato: ${n===1?"1 seduta":n+" sedute"}. Puoi annullare l'import finché non salvi una seduta nuova.`)}
 function renderSettings(){
@@ -5994,7 +5980,7 @@ function renderSettings(){
     <li>Un giorno gambe pesante creato da te resta lontano da padel e partite: mai nello stesso giorno del padel né il giorno prima di una partita. Partita dopo 2 giorni: niente Nordic e una serie in meno sugli eccentrici.</li>
     <li>Partita domani: almeno 1 ripetizione in canna su tutto (dove la scheda dice 0 diventa 1). Palestra prima del padel: almeno 1 in canna anche sull'isolamento.</li>
     <li>Una serie molto sotto il range (3 o più ripetizioni sotto il minimo): le serie dopo, in quella seduta, scendono del 10%. La volta dopo si riparte dal carico con cui hai fatto la maggior parte delle serie, con le ripetizioni fatte lì.</li>
-    <li>Venerdì prima di due partite (sabato e domenica), anche con padel o partita il venerdì: di base seduta completa senza serie a cedimento (almeno 1 in canna). Con un tocco su Oggi passi alla versione ridotta (solo braccia, Copenhagen, core, equilibrio, cuffia e polso), che resta finché non torni alla completa.</li>
+    <li>Venerdì prima di due partite (sabato e domenica), anche con padel o partita il venerdì: di base seduta completa senza serie a cedimento (almeno 1 in canna). Con un tocco su Oggi passi alla versione ridotta (solo braccia, Copenhagen, core, polpacci, equilibrio, cuffia e polso), che resta finché non torni alla completa.</li>
     <li>Padel e palestra nello stesso giorno: una serie in meno sulle spinte sopra la testa. Giorno di partita o Stanco: una serie in meno su tutto, stessi carichi e stesse ripetizioni dell'ultima volta in quel range (le alzate al cavo del lunedì e del venerdì vanno ognuna per conto suo). Se quel giorno vai peggio dell'ultima seduta piena, la volta dopo si riparte da quella.</li>
     <li>«Fai la seduta normale» (su Oggi o nel «perché» di Allenamento), solo per quel giorno: serie e ripetizioni in canna della scheda, senza gli adattamenti per padel, partita, Stanco ed eccentrici, gambe comprese. Restano lo scarico, la scelta completa o ridotta prima di due partite e, con il padel dopo la palestra, le fasce da polso, cuffia e polso dopo il padel e niente myo-rep a cedimento. C'è solo se cambia davvero qualcosa. Vale finché non cambia qualcosa che adatta la seduta di oggi (la seduta, il padel di oggi o il suo ordine, una partita domani o dopodomani, Stanco): allora decade e l'app lo dice. «In forma» o un padel che non tocca la seduta di oggi non la cambiano. Fatta da Stanco o in un giorno di partita, per la progressione conta come seduta alleggerita.</li>
     <li>«+ Aggiungi una serie»: le serie in più contano per record e volume, non per la progressione né per lo stallo. Non c'è su salti, myo-rep e scarico.</li>
@@ -6141,7 +6127,7 @@ function loadDemo(){
       const d=addDays(now,-(w*7)+off-((now.getDay()+6)%7));if(d>=now)continue;
       const sets={};
       for(const ex of PLAN[g].ex){
-        const base={a1:50,a2:0,a3:40,a4:45,a5:7.5,a6:10,a7:15,a8:5,g3:70,g4:60,g5:14,g8:40,g11:30,g12:30,g9:15,b1:16,b10:15,b2:50,b3:7.5,b4:45,b5:8,b6:20,b7:10,b8:20,b9:6,c1:40,c2:20,c3:5,c4:30,c5:7.5,c6:17.5,c7:15}[ex.id];
+        const base={a1:50,a2:0,a3:40,a4:45,a5:7.5,a6:10,a7:15,a8:5,g3:70,g4:60,g5:14,g8:40,g11:30,g9:15,b1:16,b10:15,b2:50,b3:7.5,b4:45,b5:8,b6:20,b7:10,b8:20,b9:6,c1:40,c2:20,c3:5,c4:30,c5:7.5,c6:17.5,c7:15}[ex.id];
         const prog=(7-w);const kg=base!=null?base+Math.floor(prog/2)*(ex.step||2.5):null;
         const reps=Math.min(ex.hi,ex.lo+(prog%2)+(prog%3===0?1:0));
         sets[ex.id]=[...Array(ex.s)].map(()=>({kg:kg!=null&&!["perf","nordic","time"].includes(ex.t)?String(kg):"",reps:String(ex.t==="time"?Math.min(30,20+prog*2):reps)}));
