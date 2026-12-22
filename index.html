@@ -2776,7 +2776,7 @@ const BUILTIN={
   {id:"l1",mu:"Gambe",n:"Leg press 45°",s:3,lo:8,hi:10,rir:"3",rest:120,t:"comp",step:2.5,lower:true,note:"Quella a dischi. Kg = dischi caricati (slitta esclusa). Lontano dal cedimento: oggi giochi.",eq:"bar"},
   {id:"l2",mu:"Gambe",n:"Leg curl seduto",s:3,lo:10,hi:12,rir:"3",rest:75,t:"iso",step:5,lower:true,note:"Lontano dal cedimento: oggi giochi.",eq:"mac"}]},
  G:{name:"Braccia e gambe",title:"Braccia e gambe",sub:"Laterali, braccia, gambe e prevenzione",ex:[
-  {id:"b5",mu:"Deltoidi",n:"Alzate laterali manubri",s:4,lo:12,hi:20,rir:"0-1",rest:60,t:"iso",step:2,eq:"db"},
+  {id:"b5",mu:"Deltoidi",n:"Alzate laterali manubri",s:4,lo:6,hi:10,rir:"0-1",rest:90,t:"iso",step:2,note:"Le alzate pesanti della settimana: quelle leggere le fai al cavo lunedì e venerdì.",eq:"db"},
   {id:"a6",mu:"Bicipiti",n:"Curl panca inclinata",s:3,lo:8,hi:12,rir:"0-1",rest:0,t:"iso",step:2,ss:"6",eq:"db"},
   {id:"a7",mu:"Tricipiti",n:"French press al cavo",s:3,lo:10,hi:12,rir:"0-1",rest:75,t:"iso",step:5,ss:"6",side:true,uni:true,note:"Un braccio alla volta. Kg = un braccio.",eq:"mac"},
   {id:"l3",mu:"Gambe",n:"Leg extension",s:3,lo:12,hi:15,rir:"1-2",rest:75,t:"iso",step:5,lower:true,eq:"mac"},
@@ -2967,10 +2967,12 @@ function boot(){normS();for(const P of Object.values(S.plans))for(const e of P.e
 closeStale();
 // Esercizi allo Smith nei piani salvati (scheda modificata o creata da te): nota sui kg se non ce n'è già una
 for(const P of Object.values(S.plans))for(const e of P.ex||[])if(/\bal Smith\b/i.test(e.n||"")&&!/kg\s*=/i.test(e.note||""))e.note="Kg = dischi (barra esclusa)."+(e.note?" "+e.note:"");
-const mg=migScheda1115(),mg2=migScheda1120(),mg3=migLeg1207(),mg4=migFrench1209();moveOld();rebuild();if(fixDupIds.n||mg||mg2||mg3||mg4){fixDupIds.n=0;save()}}
+const mg=migScheda1115(),mg2=migScheda1120(),mg3=migLeg1207(),mg4=migFrench1209(),mg5=migAlz1222();moveOld();rebuild();if(fixDupIds.n||mg||mg2||mg3||mg4||mg5){fixDupIds.n=0;save()}}
 // Scheda del 15/11/2026 (equilibrio e calf seduto il martedì, reverse fly a 3 serie il venerdì) anche su Gambe e Upper C modificati da te:
 // la versione di prima va in Piani vecchi, poi si aggiungono gli esercizi che mancano. Una volta sola
 // v81: la French press al cavo la fa un braccio alla volta (kg di un braccio): una volta sola, così se poi togli «Per lato» nel tuo piano resta tolto
+// v85: alzate laterali del martedì pesanti (6-10, 90 s) anche nel tuo piano Braccia e gambe se le avevi ancora a 12-20. Una volta sola
+function migAlz1222(){if(S.migAlz1222)return false;S.migAlz1222=1;const P=S.plans.G;if(P)for(const e of P.ex||[])if((e.lib||e.id)==="b5"&&e.lo===12&&e.hi===20){e.lo=6;e.hi=10;e.rest=90;e.note=e.note||"Le alzate pesanti della settimana: quelle leggere le fai al cavo lunedì e venerdì."}return true}
 function migFrench1209(){if(S.migFr1209)return false;S.migFr1209=1;for(const P of [...Object.values(S.plans),...S.archive.map(v=>v.plan)])for(const e of P.ex||[])if(/^french press al cavo$/i.test(String(e.n||"").trim())&&!e.uni){if(!e.side){e.side=true;e.note=e.note||"Un braccio alla volta. Kg = un braccio."}e.uni=true}return true}
 function migScheda1115(){if(S.mig1115)return false;S.mig1115=1;const at=new Date().toISOString(),has=(P,id)=>P.ex.some(e=>(e.lib||e.id)===id||e.id===id),
     keep=k=>S.archive.unshift({id:"v"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),key:k,at,why:"modificato",plan:JSON.parse(JSON.stringify(S.plans[k]))}),
